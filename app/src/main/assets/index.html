@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190d2c">
+<title>Soulmate ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;
+ color:white;text-align:center;
+ background:radial-gradient(circle at top,#67316f,#241333 55%,#10091c);
+ display:flex;justify-content:center;align-items:center;
+ padding:22px;overflow-x:hidden
+}
+.card{
+ width:100%;max-width:420px;padding:30px 22px;
+ border:1px solid #e8a3db66;border-radius:28px;
+ background:#ffffff12;backdrop-filter:blur(15px);
+ box-shadow:0 0 35px #ed70c955
+}
+.heart{font-size:65px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+h1{color:#ffb4e6;font-size:35px;margin:10px}
+p{color:#e8cce9;line-height:1.6}
+input{
+ width:100%;padding:15px;margin:10px 0;
+ border:1px solid #e8a3db;border-radius:13px;
+ font-size:16px;background:#fff;color:#30203b
+}
+button{
+ width:100%;padding:16px;margin-top:15px;
+ border:0;border-radius:30px;
+ background:linear-gradient(90deg,#f34b9d,#a34bea);
+ color:white;font-size:16px;font-weight:bold;
+ cursor:pointer
+}
+#result{display:none;margin-top:25px;padding:20px;
+ border-radius:18px;background:#ffffff15}
+#name{font-size:30px;color:#ffb4e6;font-weight:bold}
+.small{font-size:12px;color:#d8b7dc}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="heart">💗</div>
+ <h1>Soulmate</h1>
+ <p>Discover Your Love Destiny ✨</p>
+
+ <input id="username" type="text" placeholder="Enter your name">
+ <input id="birthday" type="date">
+
+ <button onclick="predict()">✨ REVEAL MY SOULMATE ✨</button>
+
+ <div id="result">
+  <p>Your soulmate's name could be...</p>
+  <div id="name"></div>
+  <h2 id="percent"></h2>
+  <p id="message"></p>
+  <button onclick="share()">📲 Share Result</button>
+ </div>
+
+ <p class="small">Made with ❤️ Just for Fun</p>
+</div>
+
+<script>
+const names=["Aarohi","Sakshi","Ananya","Priya","Isha",
+"Riya","Sneha","Pooja","Neha","Kavya",
+"Aditya","Rohan","Arjun","Rahul","Om",
+"Vedant","Sahil","Aryan","Aman","Kunal"];
+
+function predict(){
+ const user=document.getElementById("username").value.trim();
+ const birthday=document.getElementById("birthday").value;
+
+ if(!user||!birthday){
+  alert("Please enter your name and birthday! ❤️");
+  return;
+ }
+
+ const index=Math.floor(Math.random()*names.length);
+ const percent=Math.floor(Math.random()*41)+60;
+
+ document.getElementById("name").textContent=names[index]+" ❤️";
+ document.getElementById("percent").textContent=percent+"% Love Compatibility";
+ document.getElementById("message").textContent=
+ "Hey "+user+", your love story might be magical! ✨";
+ document.getElementById("result").style.display="block";
+}
+
+function share(){
+ const text="💗 My Soulmate Prediction: "+
+ document.getElementById("name").textContent+
+ "\nLove Compatibility: "+
+ document.getElementById("percent").textContent+
+ "\nJust for fun! ❤️";
+ if(navigator.share) navigator.share({text:text});
+ else if(navigator.clipboard){
+  navigator.clipboard.writeText(text);
+  alert("Result copied! ❤️");
+ }else alert(text);
+}
+</script>
+</body>
+</html>
